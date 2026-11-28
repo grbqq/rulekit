@@ -1,0 +1,28 @@
+{
+ "Event": {
+  "System": {
+   "Provider": {
+    "#attributes": {
+     "Name": "Microsoft-Windows-Sysmon"
+    }
+   },
+   "EventID": 1,
+   "Channel": "Microsoft-Windows-Sysmon/Operational",
+   "Computer": "192.168.1.7",
+   "TimeCreated": {
+    "#attributes": {
+     "SystemTime": "2026-11-28T21:55:01.580+00:00"
+    }
+   }
+  },
+  "EventData": {
+   "_platform": "macos",
+   "Image": "/usr/bin/base64",
+   "CommandLine": "base64 -i /etc/hosts -o /tmp/rk_probe.b64",
+   "User": "naimtasli",
+   "ParentImage": "/bin/zsh",
+   "RuleName": "attack.defense_evasion",
+   "UtcTime": "2026-11-28T21:55:01.580+00:00"
+  }
+ }
+}

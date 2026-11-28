@@ -1,0 +1,64 @@
+{
+ "events": [
+  {
+   "path": "sysmon/00_attack_defense_evasion.json",
+   "malicious": true,
+   "label": "base64 kodlama ile veri paketleme (T1140)"
+  },
+  {
+   "path": "sysmon/01_attack_discovery.json",
+   "malicious": true,
+   "label": "kimlik tespiti (T1033)"
+  },
+  {
+   "path": "sysmon/02_attack_discovery.json",
+   "malicious": true,
+   "label": "kullanıcı adı kesfi"
+  },
+  {
+   "path": "sysmon/03_attack_discovery.json",
+   "malicious": true,
+   "label": "ağ bağlantıları kesfi (T1049)"
+  },
+  {
+   "path": "sysmon/04_attack_discovery.json",
+   "malicious": true,
+   "label": "calisan process listesi (T1057)"
+  },
+  {
+   "path": "sysmon/05_attack_defense_evasion.json",
+   "malicious": true,
+   "label": "base64 8-bit kodlama (certutil benzeri)"
+  },
+  {
+   "path": "sysmon/06_attack_discovery.json",
+   "malicious": true,
+   "label": "dosya özeti (T1083)"
+  },
+  {
+   "path": "sysmon/07_attack_discovery.json",
+   "malicious": true,
+   "label": "hex dump (veri inceleme)"
+  },
+  {
+   "path": "sysmon/08_normal.json",
+   "malicious": false,
+   "label": "sürüm kontrolü"
+  },
+  {
+   "path": "sysmon/09_normal.json",
+   "malicious": false,
+   "label": "disk kullanımı"
+  },
+  {
+   "path": "sysmon/10_normal.json",
+   "malicious": false,
+   "label": "dizin listesi"
+  },
+  {
+   "path": "sysmon/11_normal.json",
+   "malicious": false,
+   "label": "güncel saat"
+  }
+ ]
+}

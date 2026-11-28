@@ -1,0 +1,1 @@
+"""Gerçek olay lab'ı."""

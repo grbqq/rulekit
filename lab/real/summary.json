@@ -1,0 +1,8 @@
+{
+ "total": 12,
+ "malicious": 8,
+ "benign": 4,
+ "platform": "Darwin arm64",
+ "kernel": "27.2.0",
+ "collected_at": "2026-11-28T21:55:01+00:00"
+}
