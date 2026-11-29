@@ -1,4 +1,4 @@
-pysigma>=0.11
+pysigma>=0.11,<1
 pyparsing>=3.0
 python-evtx>=0.7
 pytest>=7.0

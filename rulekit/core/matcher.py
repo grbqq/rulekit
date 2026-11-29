@@ -104,9 +104,13 @@ def _match_value(field_value: Any, sigma_value: Any, modifiers: List[str]) -> bo
                 elif "MULTILINE" in fname:
                     flags |= re.MULTILINE
         try:
-            pat = re.compile(sigma_value.regexp, flags)
+            # Yeni pySigma sürümlerinde `.regexp` bir SigmaString döndürür;
+            # re.compile onu hash'lemeye çalışıp TypeError verir. str() şart.
+            pat = re.compile(str(sigma_value.regexp), flags)
         except re.error:
             raise _Unsupported("geçersiz regex")
+        except TypeError:
+            raise _Unsupported("regex değeri metne çevrilemedi")
         return pat.search(text) is not None
 
     # --- sayı / bool / null ---
