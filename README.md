@@ -147,8 +147,8 @@ account discovery. The synthetic corpus never showed this; the real lab did.
 
 1. **Scope gate** — a `product: windows` rule was firing on macOS events;
    `not 1 of filter_*` style rules alarm on every event when the field is
-   missing. Added platform + category scope checking (31 872 rule×event pairs
-   skipped).
+   missing. Added platform + category scope checking (35 268 of 37 956 rule×event
+   pairs skipped as out of scope for this event set).
 2. **Keyword selections** — field-less selections (`Mimikatz Use`) must be
    substring-searched across the whole event; it previously required an exact
    match.
@@ -272,7 +272,7 @@ RuleKit is honest about what it cannot do:
 ## Tests
 
 ```bash
-python -m pytest tests/ -q     # 18 tests
+python -m pytest tests/ -q     # 20 tests
 ```
 
 ## Reproducing the numbers

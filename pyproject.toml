@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rulekit"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Run Sigma rules against real events and measure TPR/FPR/F1 — instead of just linting them."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -36,6 +36,9 @@ rulekit = "rulekit.cli:main"
 [project.urls]
 Homepage = "https://github.com/grbqq/rulekit"
 Issues = "https://github.com/grbqq/rulekit/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "rulekit.__version__" }
 
 [tool.setuptools]
 packages = ["rulekit", "rulekit.core", "rulekit.lab"]

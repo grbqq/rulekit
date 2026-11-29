@@ -146,7 +146,7 @@ Sentetik korpus bunu göstermiyordu; gerçek lab gösterdi.
 
 1. **Kapsam kapısı** — `product: windows` kuralı macOS olayında çalışıyordu;
    `not 1 of filter_*` tipi kurallar alan yokluğunda her olayda alarm veriyordu.
-   Eklendi: platform + kategori kapsam kontrolü (31.872 kural×olay çifti elendi).
+   Eklendi: platform + kategori kapsam kontrolü (37.956 kural×olay çiftinin 35.268'i bu olay kümesi için kapsam dışı sayıldı).
 2. **Keyword seçimleri** — alansız seçimler (`Mimikatz Use` gibi) tüm olay
    metninde alt-dizgi olarak aranmalı; önceki hâli sadece tam eşleşme yapıyordu.
 3. **`|all` modifier'ı** ve Sigma regex'lerinin büyük/küçük harf duyarsızlığı.
@@ -268,7 +268,7 @@ RuleKit yapamadığı şeylerde dürüst:
 ## Testler
 
 ```bash
-python -m pytest tests/ -q     # 18 test
+python -m pytest tests/ -q     # 20 test
 ```
 
 ## Sayıları yeniden üretmek

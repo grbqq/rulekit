@@ -8,4 +8,4 @@ pySigma yalnızca kuralı PARSE etmek için kullanılır; eşleştirme bu pakett
 kendi yazdığımız değerlendirici ile yapılır (SQL backend'e bağımlı değil).
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
