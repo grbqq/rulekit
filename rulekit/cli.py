@@ -76,7 +76,8 @@ def cmd_lab(args) -> int:
     lab = LabRunner(args.out)
     print("gerçek komutlar çalıştırılıyor...")
     lab.run_all(include_attacks=not args.only_normal,
-                include_normal=not args.only_attack)
+                include_normal=not args.only_attack,
+                extra_normal=bool(getattr(args, "extra_normal", False)))
     lab.write()
     print(f"\nolaylar yazıldı: {args.out}/  (manifest.json + sysmon/ + raw/)")
     if args.run:
@@ -116,6 +117,9 @@ def main(argv=None) -> int:
     l.add_argument("--html", help="(--run ile) HTML rapor")
     l.add_argument("--only-attack", action="store_true")
     l.add_argument("--only-normal", action="store_true")
+    l.add_argument("--extra-normal", action="store_true",
+                   help="genişletilmiş zararsız senaryo kümesini de çalıştır "
+                        "(FPR örneklemini büyütür)")
 
     args = p.parse_args(argv)
     return {"run": cmd_run, "hunt": cmd_hunt, "doctor": cmd_doctor,

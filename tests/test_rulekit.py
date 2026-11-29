@@ -210,3 +210,50 @@ def test_lab_collector_marks_malicious():
     syn = ev.to_sysmon()
     assert syn["Event"]["System"]["EventID"] == 1
     assert syn["Event"]["EventData"]["CommandLine"] == "echo merhaba"
+
+
+# ---- lab: genişletilmiş zararsız senaryolar --------------------------------
+def test_benign_extra_scenarios_defined():
+    """--extra-normal genişletilmiş zararsız kümesi dolu ve zararsız."""
+    from rulekit.lab.collector import BENIGN_EXTRA, NORMAL_SCENARIOS
+    assert len(BENIGN_EXTRA) >= 10
+    for label, cmd, cat in BENIGN_EXTRA:
+        assert label and cmd
+        assert cat == "normal"
+
+
+def test_run_all_extra_normal_adds_events(monkeypatch):
+    """extra_normal=True çalıştırılan senaryo sayısını artırır (varsayılanı bozmaz)."""
+    from rulekit.lab import collector
+
+    seen = []
+
+    class FakeEvent:
+        def __init__(self, label, malicious):
+            self.exit_code = 0
+            self.duration_ms = 1
+            self.malicious = malicious
+            self.label = label
+            self.category = "normal"
+            self.to_sysmon = lambda: {}
+
+    def fake_run(label, cmd, malicious=True, category="normal"):
+        seen.append((label, malicious))
+        return FakeEvent(label, malicious)
+
+    monkeypatch.setattr(collector, "run_and_capture", fake_run)
+    import tempfile, pathlib
+
+    with tempfile.TemporaryDirectory() as d:
+        lab = collector.LabRunner(pathlib.Path(d))
+        lab.run_all(include_attacks=False, include_normal=True)
+        default_n = len(seen)
+
+        seen.clear()
+        lab2 = collector.LabRunner(pathlib.Path(d))
+        lab2.run_all(include_attacks=False, include_normal=True, extra_normal=True)
+        extra_n = len(seen)
+
+    assert default_n == len(collector.NORMAL_SCENARIOS)
+    assert extra_n == default_n + len(collector.BENIGN_EXTRA)
+    assert all(mal is False for _l, mal in seen)

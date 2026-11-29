@@ -151,6 +151,28 @@ NORMAL_SCENARIOS = [
      "date", "normal"),
 ]
 
+#: `--extra-normal` ile eklenen genişletilmiş zararsız küme.
+#: FPR istatistiği 4 zararsız olayla anlamlı olmaz; bu küme örneklemi
+#: büyütmek içindir (varsayılan lab davranışını DEĞİŞTİRMEZ).
+BENIGN_EXTRA = [
+    ("ortam değişkenleri listesi", "env", "normal"),
+    ("çekirdek sürümü", "uname -a", "normal"),
+    ("süreç üst ağacı", "ps -o pid,ppid,comm -A", "normal"),
+    ("disk bölümleri", "df -k /", "normal"),
+    ("açık dosya sayısı", "ulimit -n", "normal"),
+    ("geçerli dizin", "pwd", "normal"),
+    ("hostname", "hostname", "normal"),
+    ("kullanıcı kimliği (zararsız)", "id -un", "normal"),
+    ("dizin içeriği sayımı", "ls -1 /tmp | head -5", "normal"),
+    ("sistem uptime", "uptime", "normal"),
+    ("ağ arayüz adları", "ifconfig -l", "normal"),
+    ("python yolu", "which python3", "normal"),
+    ("takvim (bu ay)", "cal", "normal"),
+    ("dosya boyutu özeti", "du -sh /tmp", "normal"),
+    ("toplam bellek", "sysctl -n hw.memsize", "normal"),
+    ("ortam kabuğu", "echo $SHELL", "normal"),
+]
+
 
 class LabRunner:
     """Gerçek komutları çalıştırıp olayları kaydeder."""
@@ -160,12 +182,15 @@ class LabRunner:
         self.out.mkdir(parents=True, exist_ok=True)
         self.events: List[RealEvent] = []
 
-    def run_all(self, include_attacks: bool = True, include_normal: bool = True) -> List[RealEvent]:
+    def run_all(self, include_attacks: bool = True, include_normal: bool = True,
+                extra_normal: bool = False) -> List[RealEvent]:
         scenarios = []
         if include_attacks:
             scenarios += [(l, c, cat, True) for l, c, cat in ATTACK_SCENARIOS]
         if include_normal:
             scenarios += [(l, c, cat, False) for l, c, cat in NORMAL_SCENARIOS]
+            if extra_normal:
+                scenarios += [(l, c, cat, False) for l, c, cat in BENIGN_EXTRA]
         for label, cmd, cat, mal in scenarios:
             ev = run_and_capture(label, cmd, malicious=mal, category=cat)
             self.events.append(ev)
